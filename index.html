@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SCOUT-SLAM (IEEE/CVF WACV 2027)</title>
+  <meta name="description" content="SCOUT-SLAM: Structurally-Coupled Dual Uncertainty-Aware 3DGS SLAM in the Wild (IEEE/CVF WACV 2027).">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/academicons/1.9.4/css/academicons.min.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="assets/js/main.js"></script>
+</head>
+<body>
+
+  <!-- Standalone Paper Navigation Bar -->
+  <header class="topbar">
+    <div class="topbar__inner">
+      <a href="#top" class="topbar__title">SCOUT-SLAM</a>
+      <ul class="topbar__links">
+        <li><a href="#abstract">Abstract</a></li>
+        <li><a href="#overview">Overview</a></li>
+        <li><a href="#results">Results</a></li>
+        <li><a href="#bibtex">BibTeX</a></li>
+        <li><a href="#demos">Demos</a></li>
+      </ul>
+      <button type="button" id="theme-toggle-btn" class="theme-btn" aria-label="Toggle color theme">
+        <i id="theme-icon" class="fa-solid fa-sun" aria-hidden="true"></i>
+        <span id="theme-label">Light</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="top" class="paper-wrap">
+
+    <!-- Paper Header & Cover Figure -->
+    <section class="paper-hero">
+      <div class="paper-hero-body">
+        <div class="badge-row">
+          <span class="badge badge--primary">IEEE/CVF WACV 2027 · Accepted</span>
+          <span class="badge">3DGS SLAM</span>
+        </div>
+
+        <h1 class="paper-title">SCOUT-SLAM: Structurally-Coupled Dual Uncertainty-Aware 3DGS SLAM in the Wild</h1>
+
+        <div class="paper-authors">
+          <a href="https://kumaran-3527.github.io/" target="_blank" rel="noopener">Kumaran Karthik</a><sup>1,2*</sup>,
+          Pramat Shastri Jois<sup>1</sup>,
+          <a href="https://aero.iisc.ac.in/people/suresh-sundaram/" target="_blank" rel="noopener">Suresh Sundaram</a><sup>1</sup>
+        </div>
+
+        <div class="paper-affil">
+          <sup>1</sup>Indian Institute of Science &nbsp;·&nbsp; <sup>2</sup>University of California, San Diego &nbsp;(<sup>*</sup>Work done while at IISc)
+        </div>
+
+        <div class="action-row">
+          <a href="https://arxiv.org/abs/2609.14634" target="_blank" rel="noopener" class="pill-btn pill-btn--primary">
+            <i class="ai ai-arxiv"></i>arXiv
+          </a>
+          <a href="https://arxiv.org/pdf/2609.14634" target="_blank" rel="noopener" class="pill-btn">
+            <i class="fa-solid fa-file-pdf"></i>Paper PDF
+          </a>
+          <a href="https://github.com/kumaran-3527/SCOUT-SLAM" target="_blank" rel="noopener" class="pill-btn">
+            <i class="fab fa-github"></i>Code
+          </a>
+          <a href="#demos" class="pill-btn">
+            <i class="fa-solid fa-circle-play"></i>Video Demos
+          </a>
+        </div>
+      </div>
+
+      <div class="paper-hero-banner">
+        <img
+          src="assets/images/scout-slam-cover.png"
+          alt="SCOUT-SLAM static scene reconstruction and dual uncertainty comparison"
+          data-lightbox-src="assets/images/scout-slam-cover.png"
+          data-lightbox-title="SCOUT-SLAM: Static Scene Reconstruction and Dual Uncertainty"
+        >
+      </div>
+    </section>
+
+    <!-- Headline Metrics -->
+    <section class="kpi-grid" aria-label="Headline Results">
+      <div class="kpi-tile">
+        <div class="kpi-tile-label">TUM RGB-D Tracking</div>
+        <div class="kpi-tile-val">1.42 cm</div>
+        <div class="kpi-tile-sub">ATE RMSE avg (5 dynamic seqs)</div>
+      </div>
+      <div class="kpi-tile">
+        <div class="kpi-tile-label">Bonn Dynamic Tracking</div>
+        <div class="kpi-tile-val">2.29 cm</div>
+        <div class="kpi-tile-sub">ATE RMSE avg (8 seqs)</div>
+      </div>
+      <div class="kpi-tile">
+        <div class="kpi-tile-label">Wild-SLAM MoCap</div>
+        <div class="kpi-tile-val">0.47 cm</div>
+        <div class="kpi-tile-sub">ATE RMSE avg (10 seqs)</div>
+      </div>
+      <div class="kpi-tile">
+        <div class="kpi-tile-label">TUM View Synthesis</div>
+        <div class="kpi-tile-val">19.34 dB</div>
+        <div class="kpi-tile-sub">PSNR · 0.761 SSIM · 0.219 LPIPS</div>
+      </div>
+    </section>
+
+    <!-- Abstract -->
+    <section id="abstract" class="paper-section">
+      <h2>Abstract</h2>
+      <p class="paper-text">
+        In dynamic environments, existing 3DGS-SLAM methods couple uncertainty estimation tightly to the reconstructed scene, creating a circular dependency where reconstruction errors inflate uncertainty and degrade camera tracking. <strong>SCOUT-SLAM</strong> predicts both tracking and mapping uncertainties from a shared base network (MUNet). A low-rank Tracking Uncertainty Adapter (TUA) trained on multi-view feature consistency estimates tracking uncertainty without relying solely on 3DGS reconstruction quality, while a spatially adaptive prior prevents uncertainty inflation on static surfaces. Across TUM RGB-D, Bonn Dynamic, and Wild-SLAM MoCap, SCOUT-SLAM improves camera tracking and produces clean static 3DGS reconstructions.
+      </p>
+    </section>
+
+    <!-- System Overview -->
+    <section id="overview" class="paper-section">
+      <h2>System Overview</h2>
+      <figure class="paper-figure">
+        <img
+          src="assets/images/scout-slam-sys-overview.png"
+          alt="SCOUT-SLAM system architecture diagram"
+          data-lightbox-src="assets/images/scout-slam-sys-overview.png"
+          data-lightbox-title="SCOUT-SLAM System Overview"
+        >
+        <figcaption>
+          DINOv2 features are decoded through a shared Mapping Uncertainty Network (MUNet). A LoRA-based Tracking Uncertainty Adapter (TUA) predicts tracking uncertainty from multi-view feature consistency for uncertainty-guided DBA, while a spatially adaptive prior stabilizes mapping uncertainty for static 3DGS reconstruction. Click to enlarge.
+        </figcaption>
+      </figure>
+
+      <div class="contrib-grid">
+        <div class="contrib-card">
+          <h3>Shared MUNet Base</h3>
+          <p>Decodes DINOv2 keyframe features through a shared shallow MLP so both tracking and mapping branches share scene geometry cues.</p>
+        </div>
+        <div class="contrib-card">
+          <h3>Tracking Uncertainty Adapter (TUA)</h3>
+          <p>Low-rank adaptation (LoRA, rank r = 8) over MUNet trained online with multi-view feature consistency loss to down-weight dynamic pixels in dense bundle adjustment.</p>
+        </div>
+        <div class="contrib-card">
+          <h3>Spatially Adaptive Prior</h3>
+          <p>Modulates the MUNet training objective so fast motion or lighting shifts do not inflate uncertainty on static geometry during 3DGS mapping.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quantitative Results -->
+    <section id="results" class="paper-section" data-tab-group="scout-tables">
+      <h2>Quantitative Results</h2>
+
+      <div class="table-tabs" role="tablist" aria-label="Benchmark tables">
+        <button type="button" class="tab-btn is-active" data-tab-target="tab-tum-track">TUM Tracking</button>
+        <button type="button" class="tab-btn" data-tab-target="tab-bonn-track">Bonn Dynamic</button>
+        <button type="button" class="tab-btn" data-tab-target="tab-mocap-track">Wild-SLAM MoCap</button>
+        <button type="button" class="tab-btn" data-tab-target="tab-tum-map">TUM Mapping</button>
+        <button type="button" class="tab-btn" data-tab-target="tab-ablation">Ablations &amp; Runtime</button>
+      </div>
+
+      <!-- Table 1: TUM RGB-D Tracking -->
+      <div id="tab-tum-track" class="table-panel is-active">
+        <div class="spec-table-wrap">
+          <table class="spec-table">
+            <thead>
+              <tr>
+                <th>Method</th>
+                <th>fr2/dp</th>
+                <th>fr3/whs</th>
+                <th>fr3/wr</th>
+                <th>fr3/ws</th>
+                <th>fr3/wx</th>
+                <th>Avg.</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>DROID-W</td><td>1.2</td><td>1.6</td><td>3.1</td><td>0.5</td><td><strong>1.2</strong></td><td>1.52</td></tr>
+              <tr><td>DROID-SLAM</td><td><strong>0.6</strong></td><td>2.2</td><td>4.0</td><td>1.2</td><td>1.6</td><td>1.92</td></tr>
+              <tr><td>MegaSaM</td><td>1.6</td><td>1.8</td><td><strong>2.6</strong></td><td>0.6</td><td>1.5</td><td>1.62</td></tr>
+              <tr><td>DynaMoN</td><td>0.7</td><td>1.9</td><td>3.9</td><td>0.7</td><td>1.4</td><td>1.72</td></tr>
+              <tr><td>DDN-SLAM</td><td>-</td><td>2.3</td><td>3.9</td><td>1.0</td><td>1.3</td><td>-</td></tr>
+              <tr><td>RoDyn-SLAM</td><td>-</td><td>5.6</td><td>-</td><td>1.7</td><td>8.3</td><td>-</td></tr>
+              <tr><td>Splat-SLAM</td><td>0.7</td><td>2.2</td><td>3.9</td><td>2.3</td><td>1.3</td><td>2.08</td></tr>
+              <tr><td>UP-SLAM</td><td>1.3</td><td>2.6</td><td>-</td><td>0.7</td><td>1.6</td><td>-</td></tr>
+              <tr><td>WildGS-SLAM</td><td>1.3</td><td><strong>1.4</strong></td><td>3.1</td><td>0.5</td><td><strong>1.2</strong></td><td>1.51</td></tr>
+              <tr class="row-highlight"><td>SCOUT-SLAM (Ours)</td><td>1.1</td><td>1.5</td><td>2.9</td><td><strong>0.4</strong></td><td><strong>1.2</strong></td><td><strong>1.42</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-note">TUM RGB-D Dynamic sequences, ATE RMSE [cm] (lower is better). Best per column in bold.</p>
+      </div>
+
+      <!-- Table 2: Bonn Dynamic Tracking -->
+      <div id="tab-bonn-track" class="table-panel">
+        <div class="spec-table-wrap">
+          <table class="spec-table">
+            <thead>
+              <tr>
+                <th>Method</th>
+                <th>balloon</th>
+                <th>balloon2</th>
+                <th>crowd</th>
+                <th>crowd2</th>
+                <th>mov_box</th>
+                <th>mov_box2</th>
+                <th>person</th>
+                <th>person2</th>
+                <th>Avg.</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>DROID-W</td><td>2.7</td><td>2.5</td><td><strong>1.3</strong></td><td>1.8</td><td>1.6</td><td><strong>2.3</strong></td><td>3.5</td><td>3.0</td><td>2.32</td></tr>
+              <tr><td>DROID-SLAM</td><td>7.5</td><td>4.1</td><td>5.2</td><td>6.5</td><td>2.3</td><td>4.0</td><td>4.3</td><td>5.4</td><td>4.91</td></tr>
+              <tr><td>MegaSaM</td><td>3.7</td><td>2.6</td><td>1.6</td><td>7.2</td><td>1.4</td><td>3.4</td><td>4.1</td><td>4.0</td><td>3.51</td></tr>
+              <tr><td>DynaMoN</td><td>2.8</td><td>2.7</td><td>3.5</td><td>2.8</td><td><strong>1.3</strong></td><td>2.7</td><td>14.8</td><td><strong>2.2</strong></td><td>4.10</td></tr>
+              <tr><td>DDN-SLAM</td><td><strong>1.8</strong></td><td>4.1</td><td>1.8</td><td>2.3</td><td>2.0</td><td>3.2</td><td>4.3</td><td>3.8</td><td>2.91</td></tr>
+              <tr><td>RoDyn-SLAM</td><td>7.9</td><td>11.5</td><td>-</td><td>-</td><td>-</td><td>12.6</td><td>14.5</td><td>13.8</td><td>-</td></tr>
+              <tr><td>Splat-SLAM</td><td>8.8</td><td>3.0</td><td>6.8</td><td>F</td><td>1.7</td><td>3.0</td><td>4.9</td><td>25.8</td><td>F</td></tr>
+              <tr><td>UP-SLAM</td><td>2.8</td><td>2.7</td><td>-</td><td>-</td><td>-</td><td>3.2</td><td>4.0</td><td>3.6</td><td>-</td></tr>
+              <tr><td>WildGS-SLAM</td><td>2.7</td><td>2.4</td><td>1.6</td><td>2.2</td><td>1.7</td><td>2.5</td><td>3.5</td><td>3.1</td><td>2.47</td></tr>
+              <tr class="row-highlight"><td>SCOUT-SLAM (Ours)</td><td>2.4</td><td><strong>2.2</strong></td><td>1.4</td><td><strong>1.7</strong></td><td>1.6</td><td>2.4</td><td><strong>3.4</strong></td><td>3.1</td><td><strong>2.29</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-note">Bonn Dynamic benchmark, ATE RMSE [cm] (lower is better). F indicates tracking failure.</p>
+      </div>
+
+      <!-- Table 3: Wild-SLAM MoCap Tracking -->
+      <div id="tab-mocap-track" class="table-panel">
+        <div class="spec-table-wrap">
+          <table class="spec-table">
+            <thead>
+              <tr>
+                <th>Method</th>
+                <th>ANYmal1</th>
+                <th>ANYmal2</th>
+                <th>ball</th>
+                <th>crowd</th>
+                <th>person</th>
+                <th>racket</th>
+                <th>stones</th>
+                <th>table1</th>
+                <th>table2</th>
+                <th>umbrella</th>
+                <th>Avg.</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>DROID-W</td><td>0.3</td><td>0.3</td><td>0.2</td><td>0.3</td><td>0.7</td><td>0.5</td><td>0.4</td><td>0.9</td><td>2.7</td><td><strong>0.2</strong></td><td>0.65</td></tr>
+              <tr><td>DROID-SLAM</td><td>0.6</td><td>4.7</td><td>1.2</td><td>2.3</td><td><strong>0.6</strong></td><td>1.5</td><td>3.4</td><td>48.0</td><td>95.6</td><td>3.8</td><td>16.17</td></tr>
+              <tr><td>MegaSaM</td><td>0.6</td><td>2.7</td><td>0.6</td><td>1.0</td><td>3.2</td><td>1.6</td><td>3.2</td><td>1.0</td><td>9.4</td><td>0.6</td><td>2.40</td></tr>
+              <tr><td>NICE-SLAM</td><td>F</td><td>123.6</td><td>21.1</td><td>F</td><td>150.2</td><td>F</td><td>134.4</td><td>138.4</td><td>F</td><td>23.8</td><td>F</td></tr>
+              <tr><td>Splat-SLAM</td><td>0.4</td><td>0.4</td><td>0.3</td><td>0.7</td><td>0.8</td><td>0.6</td><td>1.9</td><td>2.5</td><td>73.6</td><td>5.9</td><td>8.71</td></tr>
+              <tr><td>UP-SLAM</td><td>0.4</td><td>0.6</td><td>0.6</td><td>1.1</td><td>1.1</td><td>0.9</td><td>1.0</td><td>0.7</td><td>3.6</td><td>0.8</td><td>1.08</td></tr>
+              <tr><td>WildGS-SLAM</td><td><strong>0.2</strong></td><td><strong>0.2</strong></td><td>0.2</td><td>0.3</td><td>0.8</td><td><strong>0.4</strong></td><td>0.4</td><td><strong>0.6</strong></td><td><strong>1.3</strong></td><td><strong>0.2</strong></td><td><strong>0.46</strong></td></tr>
+              <tr class="row-highlight"><td>SCOUT-SLAM (Ours)</td><td><strong>0.2</strong></td><td><strong>0.2</strong></td><td><strong>0.1</strong></td><td><strong>0.2</strong></td><td>0.7</td><td><strong>0.4</strong></td><td><strong>0.3</strong></td><td>0.7</td><td>1.6</td><td><strong>0.2</strong></td><td>0.47</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-note">Wild-SLAM MoCap benchmark, ATE RMSE [cm] (lower is better). F indicates tracking failure.</p>
+      </div>
+
+      <!-- Table 4: TUM RGB-D Input View Synthesis -->
+      <div id="tab-tum-map" class="table-panel">
+        <div class="spec-table-wrap">
+          <table class="spec-table">
+            <thead>
+              <tr>
+                <th>Method</th>
+                <th>Metric</th>
+                <th>fr2/dp</th>
+                <th>fr3/shs</th>
+                <th>fr3/sr</th>
+                <th>fr3/ss</th>
+                <th>fr3/sx</th>
+                <th>fr3/whs</th>
+                <th>fr3/wr</th>
+                <th>fr3/ws</th>
+                <th>fr3/wx</th>
+                <th>Avg.</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Splat-SLAM</td><td>PSNR ↑</td><td>17.87</td><td>17.14</td><td>16.65</td><td><strong>24.20</strong></td><td>19.81</td><td>14.68</td><td>13.84</td><td>15.24</td><td><strong>16.34</strong></td><td>17.31</td></tr>
+              <tr><td></td><td>SSIM ↑</td><td>0.632</td><td>0.625</td><td>0.678</td><td>0.862</td><td>0.727</td><td>0.513</td><td>0.480</td><td>0.610</td><td>0.597</td><td>0.636</td></tr>
+              <tr><td></td><td>LPIPS ↓</td><td>0.469</td><td>0.423</td><td>0.336</td><td>0.147</td><td>0.235</td><td>0.497</td><td>0.641</td><td>0.460</td><td>0.422</td><td>0.404</td></tr>
+
+              <tr><td>WildGS-SLAM</td><td>PSNR ↑</td><td>21.36</td><td>18.62</td><td>20.59</td><td>23.62</td><td>21.53</td><td>16.06</td><td>15.44</td><td>17.55</td><td>15.46</td><td>18.91</td></tr>
+              <tr><td></td><td>SSIM ↑</td><td>0.749</td><td>0.724</td><td>0.769</td><td>0.869</td><td>0.792</td><td>0.660</td><td>0.661</td><td>0.774</td><td>0.657</td><td>0.739</td></tr>
+              <tr><td></td><td>LPIPS ↓</td><td>0.201</td><td>0.264</td><td>0.208</td><td>0.108</td><td>0.172</td><td>0.337</td><td>0.350</td><td>0.205</td><td>0.304</td><td>0.239</td></tr>
+
+              <tr class="row-highlight"><td>SCOUT-SLAM (Ours)</td><td>PSNR ↑</td><td><strong>21.90</strong></td><td><strong>19.28</strong></td><td><strong>20.88</strong></td><td>24.01</td><td><strong>22.03</strong></td><td><strong>16.59</strong></td><td><strong>15.63</strong></td><td><strong>17.72</strong></td><td>16.03</td><td><strong>19.34</strong></td></tr>
+              <tr class="row-highlight"><td></td><td>SSIM ↑</td><td><strong>0.782</strong></td><td><strong>0.742</strong></td><td><strong>0.787</strong></td><td><strong>0.877</strong></td><td><strong>0.808</strong></td><td><strong>0.694</strong></td><td><strong>0.674</strong></td><td><strong>0.784</strong></td><td><strong>0.703</strong></td><td><strong>0.761</strong></td></tr>
+              <tr class="row-highlight"><td></td><td>LPIPS ↓</td><td><strong>0.175</strong></td><td><strong>0.243</strong></td><td><strong>0.190</strong></td><td><strong>0.103</strong></td><td><strong>0.165</strong></td><td><strong>0.293</strong></td><td><strong>0.335</strong></td><td><strong>0.201</strong></td><td><strong>0.267</strong></td><td><strong>0.219</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-note">Static view synthesis on TUM RGB-D dynamic sequences (PSNR ↑, SSIM ↑, LPIPS ↓).</p>
+      </div>
+
+      <!-- Table 5: Ablations & Runtime -->
+      <div id="tab-ablation" class="table-panel">
+        <div class="spec-table-wrap" style="margin-bottom: 1rem;">
+          <table class="spec-table">
+            <thead>
+              <tr>
+                <th>Ablation</th>
+                <th>Variant</th>
+                <th>Benchmark</th>
+                <th>ATE RMSE [cm] ↓</th>
+                <th>PSNR [dB] ↑</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="row-highlight"><td>Tracking Adapter</td><td>TUA (r = 4 / 8 / 16)</td><td>Bonn Dynamic</td><td>2.35 / <strong>2.29</strong> / 2.37</td><td>-</td></tr>
+              <tr><td></td><td>MUNet only (w/o TUA)</td><td>Bonn Dynamic</td><td>2.47</td><td>-</td></tr>
+              <tr><td></td><td>Standalone MLP</td><td>Bonn Dynamic</td><td>5.36</td><td>-</td></tr>
+              <tr class="row-highlight"><td>Adaptive Prior</td><td>SCOUT-SLAM (Ours)</td><td>TUM RGB-D</td><td><strong>1.42</strong></td><td><strong>19.34</strong></td></tr>
+              <tr><td></td><td>w/o Adaptive Prior</td><td>TUM RGB-D</td><td>1.45</td><td>19.20</td></tr>
+              <tr><td></td><td>Base MUNet (WildGS)</td><td>TUM RGB-D</td><td>1.51</td><td>18.91</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="spec-table-wrap">
+          <table class="spec-table">
+            <thead>
+              <tr>
+                <th>Runtime (TUM RGB-D)</th>
+                <th>Track (ms/kf)</th>
+                <th>Map (ms/kf)</th>
+                <th>Peak VRAM (GB)</th>
+                <th>ATE [cm] ↓</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>WildGS-SLAM</td><td>~470</td><td>~910</td><td>6.1</td><td>1.51</td></tr>
+              <tr class="row-highlight"><td>SCOUT-SLAM (Ours)</td><td>~710</td><td>~980</td><td>6.8</td><td><strong>1.42</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- BibTeX -->
+    <section id="bibtex" class="paper-section">
+      <h2>BibTeX</h2>
+      <div class="bibtex-wrap">
+        <button type="button" class="copy-btn" data-copy-target="bibtex-scout">Copy</button>
+        <pre id="bibtex-scout" class="bibtex">@inproceedings{karthik2027scoutslam,
+  title     = {SCOUT-SLAM: Structurally-Coupled Dual Uncertainty-Aware 3DGS SLAM in the Wild},
+  author    = {Karthik, Kumaran and Jois, Pramat Shastri and Sundaram, Suresh},
+  booktitle = {Proceedings of the IEEE/CVF Winter Conference on Applications of Computer Vision (WACV)},
+  year      = {2027}
+}</pre>
+      </div>
+    </section>
+
+    <!-- Embedded YouTube Demo Videos -->
+    <section id="demos" class="paper-section">
+      <h2>Video Demos</h2>
+      <div class="video-grid">
+        <div class="video-card">
+          <div class="video-embed">
+            <iframe
+              src="https://www.youtube.com/embed/tVIznDi280c"
+              title="SCOUT-SLAM Demo 1"
+              loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen>
+            </iframe>
+          </div>
+          <div class="video-caption">
+            <span>Demo 1</span>
+            <a href="https://www.youtube.com/watch?v=tVIznDi280c" target="_blank" rel="noopener">Watch on YouTube</a>
+          </div>
+        </div>
+
+        <div class="video-card">
+          <div class="video-embed">
+            <iframe
+              src="https://www.youtube.com/embed/DRLdBMxWgSQ"
+              title="SCOUT-SLAM Demo 2"
+              loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen>
+            </iframe>
+          </div>
+          <div class="video-caption">
+            <span>Demo 2</span>
+            <a href="https://youtu.be/DRLdBMxWgSQ" target="_blank" rel="noopener">Watch on YouTube</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Minimal Standalone Paper Footer -->
+  <footer class="paper-footer">
+    <div class="paper-footer__inner">
+      <div>SCOUT-SLAM · IEEE/CVF WACV 2027</div>
+      <ul class="paper-footer__links">
+        <li><a href="https://arxiv.org/abs/2609.14634" target="_blank" rel="noopener">arXiv</a></li>
+        <li><a href="https://github.com/kumaran-3527/SCOUT-SLAM" target="_blank" rel="noopener">GitHub</a></li>
+        <li><a href="https://kumaran-3527.github.io/" target="_blank" rel="noopener">Kumaran Karthik</a></li>
+      </ul>
+    </div>
+  </footer>
+
+</body>
+</html>
