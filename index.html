@@ -353,41 +353,45 @@
       </div>
     </section>
 
-    <!-- Embedded YouTube Demo Videos -->
+    <!-- Demo Videos -->
     <section id="demos" class="paper-section">
       <h2>Video Demos</h2>
       <div class="video-grid">
         <div class="video-card">
           <div class="video-embed">
-            <iframe
-              src="https://www.youtube.com/embed/tVIznDi280c"
-              title="SCOUT-SLAM Demo 1"
-              loading="lazy"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-              referrerpolicy="strict-origin-when-cross-origin"
-              allowfullscreen>
-            </iframe>
+            <video
+              controls
+              playsinline
+              loop
+              muted
+              preload="metadata"
+              poster="assets/videos/poster_bonn.jpg">
+              <source src="assets/videos/showcase_video_scout_bonn.mp4" type="video/mp4">
+              Your browser does not support HTML5 video.
+            </video>
           </div>
           <div class="video-caption">
-            <span>Demo 1</span>
-            <a href="https://www.youtube.com/watch?v=tVIznDi280c" target="_blank" rel="noopener">Watch on YouTube</a>
+            <span><strong>Bonn Dynamic (bonn_crowd2):</strong> Static 3DGS map, rendered depth, distractor removal, and dual uncertainty (MUNet &amp; LoRA-TUA)</span>
+            <a href="assets/videos/showcase_video_scout_bonn.mp4" target="_blank" rel="noopener">Open MP4</a>
           </div>
         </div>
 
         <div class="video-card">
           <div class="video-embed">
-            <iframe
-              src="https://www.youtube.com/embed/DRLdBMxWgSQ"
-              title="SCOUT-SLAM Demo 2"
-              loading="lazy"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-              referrerpolicy="strict-origin-when-cross-origin"
-              allowfullscreen>
-            </iframe>
+            <video
+              controls
+              playsinline
+              loop
+              muted
+              preload="metadata"
+              poster="assets/videos/poster_tomyum.jpg">
+              <source src="assets/videos/showcase_video_scout_tomyum.mp4" type="video/mp4">
+              Your browser does not support HTML5 video.
+            </video>
           </div>
           <div class="video-caption">
-            <span>Demo 2</span>
-            <a href="https://youtu.be/DRLdBMxWgSQ" target="_blank" rel="noopener">Watch on YouTube</a>
+            <span><strong>In-the-Wild Dynamic Scene (tomyum):</strong> Monocular tracking, distractor removal, and static 3DGS reconstruction under heavy motion</span>
+            <a href="assets/videos/showcase_video_scout_tomyum.mp4" target="_blank" rel="noopener">Open MP4</a>
           </div>
         </div>
       </div>
